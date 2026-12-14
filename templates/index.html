@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake News Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Fake News Detector</h1>
+    <p class="sub">Paste a news article or headline and the model will tell you how much it looks like fake news.</p>
+
+    <form method="post">
+      <textarea name="text" rows="9" placeholder="Paste at least {{ min_words }} words here..." required>{{ text }}</textarea>
+      <button type="submit">Check</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if result %}
+      <section class="result {{ 'fake' if result.verdict == 'Likely fake' else 'real' if result.verdict == 'Likely real' else 'unsure' }}">
+        <h2>{{ result.verdict }}</h2>
+        <p>{{ (result.confidence * 100) | round(1) }}% confidence</p>
+        {% if result.fake_words %}
+          <p class="words"><strong>Pointing to fake:</strong> {{ result.fake_words | join(', ') }}</p>
+        {% endif %}
+        {% if result.real_words %}
+          <p class="words"><strong>Pointing to real:</strong> {{ result.real_words | join(', ') }}</p>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <p class="note">This tool spots writing patterns. It cannot check facts, so always verify important claims with trusted sources.</p>
+  </main>
+</body>
+</html>
