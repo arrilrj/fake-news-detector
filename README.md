@@ -52,3 +52,10 @@ src/cli.py           Terminal version
 templates/ static/   Web page
 tests/               Unit tests
 ```
+
+## Limitations
+
+- The model learns writing patterns (for example sensational wording), not facts. It cannot check whether a claim is true.
+- Scores on the Kaggle dataset look very high because the real and fake articles come from different sources with different styles. Expect much lower accuracy on news from other places.
+- Short or neutral-sounding misinformation can be missed, and real opinion pieces can be flagged by mistake.
+- Use the result as a hint, and always verify important claims with trusted sources.
