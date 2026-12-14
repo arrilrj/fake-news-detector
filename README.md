@@ -34,3 +34,21 @@ python -m unittest discover -s tests -t .      # run the tests
 For real results, download the "Fake and Real News Dataset" from Kaggle and put `Fake.csv` and `True.csv` inside the `data/` folder. These files are large, so they are not stored in this repository.
 
 If those files are missing, the project uses `data/sample_news.csv`, a tiny toy dataset that only exists so the project runs right after cloning. Scores on the toy data are not meaningful.
+
+## Project Structure
+
+```
+app.py               Flask web app
+src/config.py        Settings and paths
+src/load_data.py     Loads the dataset
+src/preprocess.py    Cleans text
+src/split.py         Train/test split
+src/features.py      TF-IDF features
+src/models.py        Classifiers being compared
+src/evaluate.py      Accuracy, precision, recall, F1
+src/train.py         Trains and saves the best model
+src/predict.py       Predicts and explains a result
+src/cli.py           Terminal version
+templates/ static/   Web page
+tests/               Unit tests
+```
