@@ -28,3 +28,9 @@ Other commands:
 python -m src.cli                              # check text in the terminal
 python -m unittest discover -s tests -t .      # run the tests
 ```
+
+## Dataset
+
+For real results, download the "Fake and Real News Dataset" from Kaggle and put `Fake.csv` and `True.csv` inside the `data/` folder. These files are large, so they are not stored in this repository.
+
+If those files are missing, the project uses `data/sample_news.csv`, a tiny toy dataset that only exists so the project runs right after cloning. Scores on the toy data are not meaningful.
